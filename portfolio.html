@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Planner | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  <style>
+    /* Smooth transitions */
+    .transition-all { transition: all 0.3s ease-in-out; }
+    .portfolio-item:hover img { transform: scale(1.1); }
+    .portfolio-item:hover .overlay { opacity: 1; }
+    .lightbox {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999; display: none;
+    }
+    .lightbox img { max-width: 90%; max-height: 90%; }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+<!-- Skip link for accessibility -->
+  <a class="sr-only focus:not-sr-only p-2 m-2 bg-brand-accent text-white rounded" href="#main">Skip to content</a>
+
+  <!-- ===== Header / Navbar ===== -->
+  <header class="bg-white shadow-sm sticky top-0 z-40" role="banner" aria-label="Main header">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <div class="flex items-center space-x-3">
+          <a href="#" class="flex items-center" aria-label="Redes Creation home">
+            <!-- simple logo text + small flower icon -->
+            <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 50c0-12 18-30 28-30 14 0 12 12 0 20-10 6-24 20-28 10z" fill="#b99cc4"/>
+              <path d="M18 12c8 0 14 6 14 14s-6 14-14 14S4 34 4 26 10 12 18 12z" fill="#40503b" />
+            </svg>
+            <div class="ml-2">
+              <h1 class="text-2xl font-script leading-none">Redes Creation</h1>
+              <p class="text-xs text-gray-500 -mt-1">Wedding Planner — Bengaluru</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center space-x-8" role="navigation" aria-label="Primary">
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="index.html">Home</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="services.html">Services</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="about.html">Story</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="portfolio.html">Portfolio</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="blog.html">Blog</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="contact.html">Contact</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center space-x-4">
+          <button id="searchBtn" aria-label="Search" class="p-2 rounded-full hover:bg-gray-100">
+            <svg class="w-6 h-6" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/></svg>
+          </button>
+
+          <a href="#cart" aria-label="Cart" class="relative p-2 rounded-full hover:bg-gray-100">
+            <svg class="w-6 h-6" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M6 6h15l-1.5 9h-12zM6 6L4 2H2"/></svg>
+            <span class="absolute -top-1 -right-1 bg-brand-accent text-white text-xs font-semibold rounded-full px-2">2</span>
+          </a>
+
+          <!-- mobile hamburger -->
+          <button id="mobileMenuBtn" class="md:hidden p-2" aria-label="Open mobile menu" aria-expanded="false">
+            <svg class="w-7 h-7" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile slide-out menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 transform translate-x-full transition-transform md:hidden" aria-hidden="true">
+      <div class="absolute inset-0 bg-black/50" id="mobileMenuBackdrop"></div>
+      <aside class="absolute right-0 w-80 h-full bg-white p-6 shadow-lg" role="dialog" aria-label="Mobile menu">
+        <div class="flex items-center justify-between">
+          <a href="#" class="flex items-center">
+            <h2 class="text-lg font-semibold">Menu</h2>
+          </a>
+          <button id="closeMobile" aria-label="Close menu" class="p-2">
+            <svg class="w-6 h-6" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <nav class="mt-6 space-y-4" aria-label="Mobile primary">
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="index.html">Home</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="services.html">Services</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="about.html">Story</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="portfolio.html">portfolio</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="blog.html">blog</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="contact.html">contact</a>
+        </nav>
+
+        <div class="mt-6 border-t pt-4">
+          <div class="flex items-center space-x-3">
+            <a class="p-2 rounded hover:bg-gray-100" href="#" aria-label="facebook">
+              <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H8.9V12H10V9.6c0-1.1.7-1.9 1.8-1.9h1.4V10h-1c-.6 0-.8.3-.8.8V12h1.6l-.3 2.9H12v7A10 10 0 0 0 22 12z"/></svg>
+            </a>
+            <a class="p-2 rounded hover:bg-gray-100" href="#" aria-label="instagram">
+              <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.3A4.7 4.7 0 1 0 16.7 13 4.7 4.7 0 0 0 12 8.3zm6.8-3a1.2 1.2 0 1 1-1.2 1.2 1.2 1.2 0 0 1 1.2-1.2z"/></svg>
+            </a>
+          </div>
+          <div class="mt-4 text-xs text-gray-500">Phone: +91 96766 59153</div>
+          <div class="text-xs text-gray-500">Email: info@redescreation.in</div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative h-[70vh] flex items-center justify-center bg-cover bg-center"
+    style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80');">
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    <div class="relative text-center text-white z-10 max-w-3xl mx-auto px-4">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4 animate-fade">Our Wedding Portfolio</h1>
+      <p class="text-lg md:text-xl mb-6">Capturing timeless moments, love stories, and elegant celebrations.</p>
+      <a href="portfolio.html" class="bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 rounded-lg shadow-lg transition-all">Explore Gallery</a>
+    </div>
+  </section>
+
+  <!-- Portfolio Filter Tabs -->
+  <section id="portfolio" class="max-w-6xl mx-auto py-16 px-4">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Our Featured Work</h2>
+    <div class="flex justify-center space-x-4 mb-10">
+      <button class="filter-btn bg-pink-600 text-white px-4 py-2 rounded-lg" data-category="all">All</button>
+      <button class="filter-btn bg-gray-200 px-4 py-2 rounded-lg" data-category="weddings">Weddings</button>
+      <button class="filter-btn bg-gray-200 px-4 py-2 rounded-lg" data-category="engagements">Engagements</button>
+      <button class="filter-btn bg-gray-200 px-4 py-2 rounded-lg" data-category="decor">Decor</button>
+      <button class="filter-btn bg-gray-200 px-4 py-2 rounded-lg" data-category="photography">Photography</button>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Item -->
+      <div class="portfolio-item relative overflow-hidden rounded-xl shadow-lg group" data-category="weddings">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Wedding" class="w-full h-64 object-cover transition-transform duration-500">
+        <div class="overlay absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-white opacity-0 transition-all">
+          <h3 class="text-xl font-semibold">Elegant Wedding</h3>
+        </div>
+      </div>
+      <!-- Repeat items -->
+      <div class="portfolio-item relative overflow-hidden rounded-xl shadow-lg group" data-category="engagements">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Engagement" class="w-full h-64 object-cover transition-transform duration-500">
+        <div class="overlay absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-white opacity-0 transition-all">
+          <h3 class="text-xl font-semibold">Romantic Engagement</h3>
+        </div>
+      </div>
+      <div class="portfolio-item relative overflow-hidden rounded-xl shadow-lg group" data-category="decor">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Decor" class="w-full h-64 object-cover transition-transform duration-500">
+        <div class="overlay absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-white opacity-0 transition-all">
+          <h3 class="text-xl font-semibold">Wedding Decor</h3>
+        </div>
+      </div>
+      <div class="portfolio-item relative overflow-hidden rounded-xl shadow-lg group" data-category="photography">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Photography" class="w-full h-64 object-cover transition-transform duration-500">
+        <div class="overlay absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-white opacity-0 transition-all">
+          <h3 class="text-xl font-semibold">Wedding Photography</h3>
+        </div>
+      </div>
+      <!-- More portfolio items... -->
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox">
+    <img src="" alt="Preview">
+  </div>
+
+  <!-- Counters Section -->
+  <section class="bg-pink-50 py-16">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-4 text-center gap-8 px-4">
+      <div>
+        <h3 class="text-5xl font-bold text-pink-600 counter" data-target="250">0</h3>
+        <p class="mt-2">Weddings Planned</p>
+      </div>
+      <div>
+        <h3 class="text-5xl font-bold text-pink-600 counter" data-target="150">0</h3>
+        <p class="mt-2">Happy Couples</p>
+      </div>
+      <div>
+        <h3 class="text-5xl font-bold text-pink-600 counter" data-target="50">0</h3>
+        <p class="mt-2">Venues</p>
+      </div>
+      <div>
+        <h3 class="text-5xl font-bold text-pink-600 counter" data-target="12">0</h3>
+        <p class="mt-2">Awards</p>
+      </div>
+    </div>
+  </section>
+  <!-- Testimonials Section -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">What Our Clients Say</h2>
+      <div class="relative" x-data="{ activeSlide: 0, slides: 3 }">
+        <div class="overflow-hidden">
+          <div class="flex transition-all duration-500"
+               :style="`transform: translateX(-${activeSlide * 100}%); width: ${slides * 100}%`">
+            <!-- Slide 1 -->
+            <div class="w-full md:w-1/3 px-4 flex-shrink-0">
+              <div class="bg-pink-50 p-6 rounded-xl shadow-md">
+                <p class="text-gray-600 italic">“They made our wedding day unforgettable! The team took care of everything from start to finish.”</p>
+                <div class="flex items-center mt-4">
+                  <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-12 h-12 rounded-full mr-3" alt="Client">
+                  <div>
+                    <h4 class="font-semibold">Ananya Sharma</h4>
+                    <span class="text-sm text-gray-500">Bride</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="w-full md:w-1/3 px-4 flex-shrink-0">
+              <div class="bg-pink-50 p-6 rounded-xl shadow-md">
+                <p class="text-gray-600 italic">“Professional, creative, and caring. Our guests loved the decor and arrangements.”</p>
+                <div class="flex items-center mt-4">
+                  <img src="https://randomuser.me/api/portraits/men/44.jpg" class="w-12 h-12 rounded-full mr-3" alt="Client">
+                  <div>
+                    <h4 class="font-semibold">Rahul Verma</h4>
+                    <span class="text-sm text-gray-500">Groom</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="w-full md:w-1/3 px-4 flex-shrink-0">
+              <div class="bg-pink-50 p-6 rounded-xl shadow-md">
+                <p class="text-gray-600 italic">“From planning to execution, everything was flawless. Highly recommend them!”</p>
+                <div class="flex items-center mt-4">
+                  <img src="https://randomuser.me/api/portraits/women/55.jpg" class="w-12 h-12 rounded-full mr-3" alt="Client">
+                  <div>
+                    <h4 class="font-semibold">Priya Kapoor</h4>
+                    <span class="text-sm text-gray-500">Bride</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Carousel Controls -->
+        <div class="flex justify-center mt-6 space-x-2">
+          <button @click="activeSlide = 0" class="w-3 h-3 rounded-full" :class="activeSlide === 0 ? 'bg-pink-600' : 'bg-gray-300'"></button>
+          <button @click="activeSlide = 1" class="w-3 h-3 rounded-full" :class="activeSlide === 1 ? 'bg-pink-600' : 'bg-gray-300'"></button>
+          <button @click="activeSlide = 2" class="w-3 h-3 rounded-full" :class="activeSlide === 2 ? 'bg-pink-600' : 'bg-gray-300'"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+      <div x-data="{ open: null }" class="space-y-4">
+        <!-- Q1 -->
+        <div class="bg-white shadow-md rounded-lg">
+          <button @click="open === 1 ? open = null : open = 1"
+            class="w-full text-left px-6 py-4 font-semibold flex justify-between items-center">
+            What services do you provide?
+            <span x-show="open !== 1">+</span>
+            <span x-show="open === 1">-</span>
+          </button>
+          <div x-show="open === 1" class="px-6 pb-4 text-gray-600">
+            We provide complete wedding planning, decor, photography, catering, and venue arrangements tailored to your needs.
+          </div>
+        </div>
+        <!-- Q2 -->
+        <div class="bg-white shadow-md rounded-lg">
+          <button @click="open === 2 ? open = null : open = 2"
+            class="w-full text-left px-6 py-4 font-semibold flex justify-between items-center">
+            Do you handle destination weddings?
+            <span x-show="open !== 2">+</span>
+            <span x-show="open === 2">-</span>
+          </button>
+          <div x-show="open === 2" class="px-6 pb-4 text-gray-600">
+            Yes, we specialize in destination weddings across India and international locations.
+          </div>
+        </div>
+        <!-- Q3 -->
+        <div class="bg-white shadow-md rounded-lg">
+          <button @click="open === 3 ? open = null : open = 3"
+            class="w-full text-left px-6 py-4 font-semibold flex justify-between items-center">
+            How early should we book your services?
+            <span x-show="open !== 3">+</span>
+            <span x-show="open === 3">-</span>
+          </button>
+          <div x-show="open === 3" class="px-6 pb-4 text-gray-600">
+            Ideally, 6–12 months before your wedding date to ensure availability and detailed planning.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="bg-pink-600 py-16 text-white text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">Let’s Plan Your Dream Wedding</h2>
+    <p class="mb-6">Our team is here to make your special day truly unforgettable.</p>
+    <a href="contact.html" class="bg-white text-pink-600 font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-gray-100 transition">Contact Us</a>
+  </section>
+<!-- ===== Footer ===== -->
+    <footer class="bg-brand-DEFAULT text-black py-10">
+      <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-4 gap-6">
+        <div>
+          <h4 class="font-semibold text-lg">Redes Creation</h4>
+          <p class="mt-2 text-sm">Bespoke wedding planning & design in Bengaluru.</p>
+          <div class="mt-4 text-sm">
+            <div>Phone: +91 96766 59153</div>
+            <div>Email: info@redescreation.in</div>
+            <div>www.redescreation.in</div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-lg">Quick links</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="services.html" class="hover:underline">Services</a></li>
+            <li><a href="portfolio.html" class="hover:underline">Portfolio</a></li>
+            <li><a href="blog.html" class="hover:underline">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-lg">Follow us</h4>
+          <div class="mt-3 flex gap-3">
+            <a href="#" class="p-2 rounded-full bg-white/10"><svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H8.9V12H10V9.6c0-1.1.7-1.9 1.8-1.9h1.4V10h-1c-.6 0-.8.3-.8.8V12h1.6l-.3 2.9H12v7A10 10 0 0 0 22 12z"/></svg></a>
+            <a href="#" class="p-2 rounded-full bg-white/10"><svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.3A4.7 4.7 0 1 0 16.7 13 4.7 4.7 0 0 0 12 8.3zm6.8-3a1.2 1.2 0 1 1-1.2 1.2 1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>
+            <a href="#" class="p-2 rounded-full bg-white/10"><svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.8 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-lg">Newsletter</h4>
+          <p class="mt-2 text-sm">Subscribe for planning tips & updates.</p>
+          <form id="newsletter" class="mt-3 flex gap-2">
+            <input type="email" name="nl" placeholder="Your email" class="w-full rounded p-2 text-black" required>
+            <button class="px-3 rounded bg-white text-brand-DEFAULT font-semibold">Subscribe</button>
+          </form>
+        </div>
+      </div> 
+
+      <div class="mt-8 border-t border-white/20 pt-6 text-center text-sm">
+        © <span id="curYear"></span> Redes Creation. All rights reserved. <a href="#privacy" class="underline">Privacy Policy</a> · <a href="#terms" class="underline">Terms</a>
+      </div>
+    </footer>
+
+  <!-- JS Scripts -->
+  <script>
+   // Mobile menu toggles
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileBackdrop = document.getElementById('mobileMenuBackdrop');
+    const closeMobile = document.getElementById('closeMobile');
+
+    function openMobile() {
+      mobileMenu.style.transform = 'translateX(0%)';
+      mobileMenu.setAttribute('aria-hidden','false');
+      mobileBtn.setAttribute('aria-expanded','true');
+    }
+    function closeMobileMenu() {
+      mobileMenu.style.transform = 'translateX(100%)';
+      mobileMenu.setAttribute('aria-hidden','true');
+      mobileBtn.setAttribute('aria-expanded','false');
+    }
+    mobileBtn.addEventListener('click', openMobile);
+    closeMobile.addEventListener('click', closeMobileMenu);
+    mobileBackdrop && mobileBackdrop.addEventListener('click', closeMobileMenu);
+
+    // Portfolio Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('bg-pink-600','text-white'));
+        btn.classList.add('bg-pink-600','text-white');
+        const category = btn.dataset.category;
+        portfolioItems.forEach(item => {
+          if (category === 'all' || item.dataset.category === category) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    document.querySelectorAll('.portfolio-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.style.display = 'none');
+
+    // Counter Animation
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200;
+    counters.forEach(counter => {
+      const animate = () => {
+        const value = +counter.getAttribute('data-target');
+        const data = +counter.innerText;
+        const increment = value / speed;
+        if (data < value) {
+          counter.innerText = Math.ceil(data + increment);
+          setTimeout(animate, 20);
+        } else {
+          counter.innerText = value;
+        }
+      };
+      animate();
+    });
+
+    // Scroll Reveal Animations
+    ScrollReveal().reveal('.portfolio-item', { interval: 100, distance: '50px', origin: 'bottom' });
+    ScrollReveal().reveal('.counter', { interval: 100, distance: '30px', origin: 'top' });
+    ScrollReveal().reveal('section', { interval: 200 });
+  </script>
+</body>
+</html>

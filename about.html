@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Redes Creation Wedding Planner</title>
+  <meta name="description" content="Learn more about Redes Creation, Bengaluru’s trusted wedding planner. Discover our story, mission, vision, and meet our team.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/alpinejs" defer></script>
+  <style>
+    /* Fade-in and Scale animations */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: all 1s ease; }
+    .fade-in.appear { opacity: 1; transform: translateY(0); }
+    .scale-in { transform: scale(0.9); opacity: 0; transition: all 0.8s ease-in-out; }
+    .scale-in.appear { transform: scale(1); opacity: 1; }
+  </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+
+  <!-- Skip link for accessibility -->
+  <a class="sr-only focus:not-sr-only p-2 m-2 bg-brand-accent text-white rounded" href="#main">Skip to content</a>
+
+  <!-- ===== Header / Navbar ===== -->
+  <header class="bg-white shadow-sm sticky top-0 z-40" role="banner" aria-label="Main header">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <div class="flex items-center space-x-3">
+          <a href="#" class="flex items-center" aria-label="Redes Creation home">
+            <!-- simple logo text + small flower icon -->
+            <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 50c0-12 18-30 28-30 14 0 12 12 0 20-10 6-24 20-28 10z" fill="#b99cc4"/>
+              <path d="M18 12c8 0 14 6 14 14s-6 14-14 14S4 34 4 26 10 12 18 12z" fill="#40503b" />
+            </svg>
+            <div class="ml-2">
+              <h1 class="text-2xl font-script leading-none">Redes Creation</h1>
+              <p class="text-xs text-gray-500 -mt-1">Wedding Planner — Bengaluru</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center space-x-8" role="navigation" aria-label="Primary">
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="index.html">Home</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="services.html">Services</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="about.html">Story</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="portfolio.html">Portfolio</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="blog.html">Blog</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="contact.html">Contact</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center space-x-4">
+          <button id="searchBtn" aria-label="Search" class="p-2 rounded-full hover:bg-gray-100">
+            <svg class="w-6 h-6" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/></svg>
+          </button>
+
+          <a href="#cart" aria-label="Cart" class="relative p-2 rounded-full hover:bg-gray-100">
+            <svg class="w-6 h-6" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M6 6h15l-1.5 9h-12zM6 6L4 2H2"/></svg>
+            <span class="absolute -top-1 -right-1 bg-brand-accent text-white text-xs font-semibold rounded-full px-2">2</span>
+          </a>
+
+          <!-- mobile hamburger -->
+          <button id="mobileMenuBtn" class="md:hidden p-2" aria-label="Open mobile menu" aria-expanded="false">
+            <svg class="w-7 h-7" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile slide-out menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 transform translate-x-full transition-transform md:hidden" aria-hidden="true">
+      <div class="absolute inset-0 bg-black/50" id="mobileMenuBackdrop"></div>
+      <aside class="absolute right-0 w-80 h-full bg-white p-6 shadow-lg" role="dialog" aria-label="Mobile menu">
+        <div class="flex items-center justify-between">
+          <a href="#" class="flex items-center">
+            <h2 class="text-lg font-semibold">Menu</h2>
+          </a>
+          <button id="closeMobile" aria-label="Close menu" class="p-2">
+            <svg class="w-6 h-6" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <nav class="mt-6 space-y-4" aria-label="Mobile primary">
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="index.html">Home</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="services.html">Services</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="about.html">Story</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="portfolio.html">portfolio</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="blog.html">blog</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="contact.html">contact</a>
+        </nav>
+
+        <div class="mt-6 border-t pt-4">
+          <div class="flex items-center space-x-3">
+            <a class="p-2 rounded hover:bg-gray-100" href="#" aria-label="facebook">
+              <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H8.9V12H10V9.6c0-1.1.7-1.9 1.8-1.9h1.4V10h-1c-.6 0-.8.3-.8.8V12h1.6l-.3 2.9H12v7A10 10 0 0 0 22 12z"/></svg>
+            </a>
+            <a class="p-2 rounded hover:bg-gray-100" href="#" aria-label="instagram">
+              <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.3A4.7 4.7 0 1 0 16.7 13 4.7 4.7 0 0 0 12 8.3zm6.8-3a1.2 1.2 0 1 1-1.2 1.2 1.2 1.2 0 0 1 1.2-1.2z"/></svg>
+            </a>
+          </div>
+          <div class="mt-4 text-xs text-gray-500">Phone: +91 96766 59153</div>
+          <div class="text-xs text-gray-500">Email: info@redescreation.in</div>
+        </div>
+      </aside>
+    </div>
+  </header>
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative h-[70vh] flex items-center justify-center bg-cover bg-center"
+           style="background-image:url('https://images.unsplash.com/photo-1501436513145-30f24e19fcc8?auto=format&fit=crop&w=1350&q=80');">
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    <div class="relative text-center text-white z-10 px-6">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4 fade-in">About Redes Creation</h1>
+      <p class="text-lg md:text-xl fade-in">Crafting unforgettable weddings with love, passion, and precision in Bengaluru.</p>
+    </div>
+  </section>
+
+  <!-- ================= OUR STORY ================= -->
+  <section class="py-20 max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <!-- Story Image -->
+      <div class="scale-in">
+        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80" alt="Wedding Planning Story" class="rounded-lg shadow-lg">
+      </div>
+      <!-- Story Text -->
+      <div class="fade-in">
+        <h2 class="text-4xl font-bold mb-6">Our Story</h2>
+        <p class="mb-4">Redes Creation was born from a dream to create magical weddings that tell a unique story. Based in Bengaluru, we have grown into one of India’s most trusted wedding planners, known for our creative flair, seamless coordination, and heartfelt approach.</p>
+        <p class="mb-4">Every couple has a story worth celebrating, and we ensure every detail — from décor to rituals — reflects your journey together. Our expert team has planned weddings across cultures, traditions, and destinations.</p>
+        <p>With a network of trusted vendors, a passion for design, and a love for people, we make every wedding unforgettable.</p>
+      </div>
+    </div>
+  </section>
+  <!-- ================= MISSION / VISION / VALUES ================= -->
+  <section class="bg-gray-100 py-20">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold mb-12 fade-in">Our Mission, Vision & Values</h2>
+      <div class="grid md:grid-cols-3 gap-10">
+        <!-- Mission -->
+        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-2xl transition scale-in">
+          <img src="https://img.icons8.com/fluency/96/target.png" alt="Mission Icon" class="mx-auto mb-6 w-20 h-20">
+          <h3 class="text-2xl font-semibold mb-4">Our Mission</h3>
+          <p class="text-gray-600">To craft weddings that blend creativity, culture, and class, ensuring each couple’s story is told beautifully and authentically.</p>
+        </div>
+        <!-- Vision -->
+        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-2xl transition scale-in">
+          <img src="https://img.icons8.com/color/96/binoculars.png" alt="Vision Icon" class="mx-auto mb-6 w-20 h-20">
+          <h3 class="text-2xl font-semibold mb-4">Our Vision</h3>
+          <p class="text-gray-600">To be the leading wedding planner in India, known globally for delivering unmatched celebrations filled with joy and elegance.</p>
+        </div>
+        <!-- Values -->
+        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-2xl transition scale-in">
+          <img src="https://img.icons8.com/fluency/96/target.png" alt="Values Icon" class="mx-auto mb-6 w-20 h-20">
+          <h3 class="text-2xl font-semibold mb-4">Our Values</h3>
+          <p class="text-gray-600">We believe in trust, passion, creativity, inclusivity, and delivering experiences that leave lasting impressions on families and guests.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEAM SECTION ================= -->
+  <section class="py-20 max-w-6xl mx-auto px-6">
+    <h2 class="text-4xl font-bold text-center mb-12 fade-in">Meet Our Team</h2>
+    <div class="grid md:grid-cols-3 gap-10">
+      <!-- Team Member 1 -->
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden scale-in hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80" alt="Founder" class="w-full h-80 object-cover">
+        <div class="p-6 text-center">
+          <h3 class="text-2xl font-semibold mb-2">Ananya Sharma</h3>
+          <p class="text-pink-600 mb-4">Founder & Lead Planner</p>
+          <div class="flex justify-center space-x-4">
+            <a href="#" class="hover:text-pink-600">FB</a>
+            <a href="#" class="hover:text-pink-600">IG</a>
+            <a href="#" class="hover:text-pink-600">LN</a>
+          </div>
+        </div>
+      </div>
+      <!-- Team Member 2 -->
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden scale-in hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?auto=format&fit=crop&w=800&q=80" alt="Event Manager" class="w-full h-80 object-cover">
+        <div class="p-6 text-center">
+          <h3 class="text-2xl font-semibold mb-2">Rohan Mehta</h3>
+          <p class="text-pink-600 mb-4">Event Manager</p>
+          <div class="flex justify-center space-x-4">
+            <a href="#" class="hover:text-pink-600">FB</a>
+            <a href="#" class="hover:text-pink-600">IG</a>
+            <a href="#" class="hover:text-pink-600">LN</a>
+          </div>
+        </div>
+      </div>
+      <!-- Team Member 3 -->
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden scale-in hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="Designer" class="w-full h-80 object-cover">
+        <div class="p-6 text-center">
+          <h3 class="text-2xl font-semibold mb-2">Priya Kapoor</h3>
+          <p class="text-pink-600 mb-4">Creative Designer</p>
+          <div class="flex justify-center space-x-4">
+            <a href="#" class="hover:text-pink-600">FB</a>
+            <a href="#" class="hover:text-pink-600">IG</a>
+            <a href="#" class="hover:text-pink-600">LN</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= MILESTONES / COUNTERS ================= -->
+  <section class="bg-gradient-to-r from-pink-50 to-pink-100 py-20">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold mb-12 fade-in">Our Journey in Numbers</h2>
+      <div class="grid md:grid-cols-3 gap-10">
+        <!-- Happy Couples -->
+        <div class="bg-white rounded-xl shadow-lg p-10 scale-in hover:shadow-2xl transition">
+          <img src="https://img.icons8.com/color/96/wedding.png" class="mx-auto mb-6 w-20 h-20" alt="Couples">
+          <h3 class="text-5xl font-bold text-pink-600 mb-2 counter" data-target="500">0</h3>
+          <p class="text-gray-700 text-lg">Happy Couples</p>
+        </div>
+        <!-- Events -->
+        <div class="bg-white rounded-xl shadow-lg p-10 scale-in hover:shadow-2xl transition">
+          <img src="https://img.icons8.com/fluency/96/party-baloons.png" class="mx-auto mb-6 w-20 h-20" alt="Events">
+          <h3 class="text-5xl font-bold text-pink-600 mb-2 counter" data-target="300">0</h3>
+          <p class="text-gray-700 text-lg">Events Organized</p>
+        </div>
+        <!-- Awards -->
+        <div class="bg-white rounded-xl shadow-lg p-10 scale-in hover:shadow-2xl transition">
+          <img src="https://img.icons8.com/color/96/trophy.png" class="mx-auto mb-6 w-20 h-20" alt="Awards">
+          <h3 class="text-5xl font-bold text-pink-600 mb-2 counter" data-target="25">0</h3>
+          <p class="text-gray-700 text-lg">Awards Won</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS CAROUSEL ================= -->
+  <section class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold mb-12 fade-in">What Our Clients Say</h2>
+
+      <div class="relative overflow-hidden">
+        <!-- Carousel Container -->
+        <div id="testimonial-carousel" class="flex transition-transform duration-700">
+          <!-- Testimonial 1 -->
+          <div class="w-full flex-shrink-0 px-6">
+            <div class="bg-pink-50 rounded-xl shadow-lg p-10 scale-in">
+              <p class="text-lg italic text-gray-700 mb-6">“Redes Creation made our wedding day magical. From décor to coordination, everything was flawless. They are truly the best in Bangalore!”</p>
+              <div class="flex items-center justify-center">
+                <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Client 1" class="w-16 h-16 rounded-full mr-4 border-4 border-pink-200">
+                <div class="text-left">
+                  <h3 class="text-xl font-bold">Aditi & Rahul</h3>
+                  <p class="text-gray-500">Married in 2024</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="w-full flex-shrink-0 px-6">
+            <div class="bg-pink-50 rounded-xl shadow-lg p-10 scale-in">
+              <p class="text-lg italic text-gray-700 mb-6">“The creativity and dedication were outstanding. Our destination wedding in Goa was more beautiful than we imagined. Highly recommended!”</p>
+              <div class="flex items-center justify-center">
+                <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Client 2" class="w-16 h-16 rounded-full mr-4 border-4 border-pink-200">
+                <div class="text-left">
+                  <h3 class="text-xl font-bold">Sneha & Karan</h3>
+                  <p class="text-gray-500">Married in 2023</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="w-full flex-shrink-0 px-6">
+            <div class="bg-pink-50 rounded-xl shadow-lg p-10 scale-in">
+              <p class="text-lg italic text-gray-700 mb-6">“Professional, warm, and highly organized. Redes Creation made our intimate wedding stress-free and memorable. Thank you so much!”</p>
+              <div class="flex items-center justify-center">
+                <img src="https://randomuser.me/api/portraits/women/85.jpg" alt="Client 3" class="w-16 h-16 rounded-full mr-4 border-4 border-pink-200">
+                <div class="text-left">
+                  <h3 class="text-xl font-bold">Megha & Arjun</h3>
+                  <p class="text-gray-500">Married in 2022</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <div class="flex justify-center mt-8 space-x-4">
+          <button onclick="moveSlide(-1)" class="bg-pink-600 text-white px-4 py-2 rounded-full hover:bg-pink-700">‹</button>
+          <button onclick="moveSlide(1)" class="bg-pink-600 text-white px-4 py-2 rounded-full hover:bg-pink-700">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FAQ SECTION ================= -->
+  <section class="bg-gray-50 py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12 fade-in">Frequently Asked Questions</h2>
+
+      <div class="space-y-6">
+        <!-- Question 1 -->
+        <div x-data="{ open: false }" class="bg-white shadow-md rounded-lg p-6">
+          <button @click="open = !open" class="w-full flex justify-between items-center text-left">
+            <span class="text-lg font-semibold">Do you handle destination weddings?</span>
+            <span x-text="open ? '−' : '+' " class="text-2xl"></span>
+          </button>
+          <div x-show="open" class="mt-4 text-gray-600">
+            Yes, we specialize in destination weddings across India and abroad. From Goa beaches to palaces in Rajasthan, we handle all arrangements.
+          </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div x-data="{ open: false }" class="bg-white shadow-md rounded-lg p-6">
+          <button @click="open = !open" class="w-full flex justify-between items-center text-left">
+            <span class="text-lg font-semibold">Can we customize the packages?</span>
+            <span x-text="open ? '−' : '+' " class="text-2xl"></span>
+          </button>
+          <div x-show="open" class="mt-4 text-gray-600">
+            Absolutely! Every wedding is unique. We provide flexible packages that can be tailored to suit your requirements and budget.
+          </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div x-data="{ open: false }" class="bg-white shadow-md rounded-lg p-6">
+          <button @click="open = !open" class="w-full flex justify-between items-center text-left">
+            <span class="text-lg font-semibold">How early should we book your services?</span>
+            <span x-text="open ? '−' : '+' " class="text-2xl"></span>
+          </button>
+          <div x-show="open" class="mt-4 text-gray-600">
+            We recommend booking at least 6–12 months in advance, especially for peak wedding seasons, to ensure availability.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CALL TO ACTION ================= -->
+  <section class="relative py-20 bg-cover bg-center"
+           style="background-image:url('https://images.unsplash.com/photo-1529634899389-3756df46b236?auto=format&fit=crop&w=1350&q=80');">
+    <div class="absolute inset-0 bg-pink-600 opacity-75"></div>
+    <div class="relative z-10 text-center text-white px-6">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">Let’s Plan Your Dream Wedding</h2>
+      <p class="text-lg mb-8">Reach out to us today and let us turn your vision into a reality.</p>
+      <a href="contact.html" class="bg-white text-pink-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-200">Contact Us</a>
+    </div>
+  </section>
+<!-- ===== Footer ===== -->
+    <footer class="bg-brand-DEFAULT text-black py-10">
+      <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-4 gap-6">
+        <div>
+          <h4 class="font-semibold text-lg">Redes Creation</h4>
+          <p class="mt-2 text-sm">Bespoke wedding planning & design in Bengaluru.</p>
+          <div class="mt-4 text-sm">
+            <div>Phone: +91 96766 59153</div>
+            <div>Email: info@redescreation.in</div>
+            <div>www.redescreation.in</div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-lg">Quick links</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="services.html" class="hover:underline">Services</a></li>
+            <li><a href="portfolio.html" class="hover:underline">Portfolio</a></li>
+            <li><a href="blog.html" class="hover:underline">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-lg">Follow us</h4>
+          <div class="mt-3 flex gap-3">
+            <a href="#" class="p-2 rounded-full bg-white/10"><svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H8.9V12H10V9.6c0-1.1.7-1.9 1.8-1.9h1.4V10h-1c-.6 0-.8.3-.8.8V12h1.6l-.3 2.9H12v7A10 10 0 0 0 22 12z"/></svg></a>
+            <a href="#" class="p-2 rounded-full bg-white/10"><svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.3A4.7 4.7 0 1 0 16.7 13 4.7 4.7 0 0 0 12 8.3zm6.8-3a1.2 1.2 0 1 1-1.2 1.2 1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>
+            <a href="#" class="p-2 rounded-full bg-white/10"><svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.8 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-lg">Newsletter</h4>
+          <p class="mt-2 text-sm">Subscribe for planning tips & updates.</p>
+          <form id="newsletter" class="mt-3 flex gap-2">
+            <input type="email" name="nl" placeholder="Your email" class="w-full rounded p-2 text-black" required>
+            <button class="px-3 rounded bg-white text-brand-DEFAULT font-semibold">Subscribe</button>
+          </form>
+        </div> 
+      </div>
+
+      <div class="mt-8 border-t border-white/20 pt-6 text-center text-sm">
+        © <span id="curYear"></span> Redes Creation. All rights reserved. <a href="#privacy" class="underline">Privacy Policy</a> · <a href="#terms" class="underline">Terms</a>
+      </div>
+    </footer>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script>
+   // Mobile menu toggles
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileBackdrop = document.getElementById('mobileMenuBackdrop');
+    const closeMobile = document.getElementById('closeMobile');
+
+    function openMobile() {
+      mobileMenu.style.transform = 'translateX(0%)';
+      mobileMenu.setAttribute('aria-hidden','false');
+      mobileBtn.setAttribute('aria-expanded','true');
+    }
+    function closeMobileMenu() {
+      mobileMenu.style.transform = 'translateX(100%)';
+      mobileMenu.setAttribute('aria-hidden','true');
+      mobileBtn.setAttribute('aria-expanded','false');
+    }
+    mobileBtn.addEventListener('click', openMobile);
+    closeMobile.addEventListener('click', closeMobileMenu);
+    mobileBackdrop && mobileBackdrop.addEventListener('click', closeMobileMenu);
+
+
+
+    // Counter Animation
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200;
+    const startCounting = () => {
+      counters.forEach(counter => {
+        const updateCount = () => {
+          const target = +counter.getAttribute('data-target');
+          const count = +counter.innerText;
+          const increment = target / speed;
+          if (count < target) {
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(updateCount, 20);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        updateCount();
+      });
+    };
+    window.addEventListener('scroll', () => {
+      const section = document.querySelector('.counter');
+      const sectionTop = section.getBoundingClientRect().top;
+      if (sectionTop < window.innerHeight - 100) startCounting();
+    });
+
+    // Testimonials Carousel
+    let index = 0;
+    function moveSlide(step) {
+      const slides = document.querySelectorAll('#testimonial-carousel > div');
+      index = (index + step + slides.length) % slides.length;
+      document.getElementById('testimonial-carousel').style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    // Fade-in animation
+    const faders = document.querySelectorAll('.fade-in, .scale-in');
+    const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('appear');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+    faders.forEach(fader => appearOnScroll.observe(fader));
+  </script>
+</body>
+</html>

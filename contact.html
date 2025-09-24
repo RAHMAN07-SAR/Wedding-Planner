@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redes Creation — Contact Us</title>
+  <meta name="description" content="Contact Redes Creation, Bengaluru’s premier wedding planner. Get in touch for consultations, bookings, and inquiries.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://unpkg.com/alpinejs" defer></script>
+  <style>
+    /* Animations */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: all 1s ease; }
+    .fade-in.appear { opacity: 1; transform: translateY(0); }
+    .scale-in { transform: scale(0.9); opacity: 0; transition: all 0.8s ease-in-out; }
+    .scale-in.appear { transform: scale(1); opacity: 1; }
+  </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+<!-- Skip link for accessibility -->
+  <a class="sr-only focus:not-sr-only p-2 m-2 bg-brand-accent text-white rounded" href="#main">Skip to content</a>
+
+  <!-- ===== Header / Navbar ===== -->
+  <header class="bg-white shadow-sm sticky top-0 z-40" role="banner" aria-label="Main header">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <div class="flex items-center space-x-3">
+          <a href="#" class="flex items-center" aria-label="Redes Creation home">
+            <!-- simple logo text + small flower icon -->
+            <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 50c0-12 18-30 28-30 14 0 12 12 0 20-10 6-24 20-28 10z" fill="#b99cc4"/>
+              <path d="M18 12c8 0 14 6 14 14s-6 14-14 14S4 34 4 26 10 12 18 12z" fill="#40503b" />
+            </svg>
+            <div class="ml-2">
+              <h1 class="text-2xl font-script leading-none">Redes Creation</h1>
+              <p class="text-xs text-gray-500 -mt-1">Wedding Planner — Bengaluru</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center space-x-8" role="navigation" aria-label="Primary">
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="index.html">Home</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="services.html">Services</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="about.html">Story</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="portfolio.html">Portfolio</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="blog.html">Blog</a>
+          <a class="text-sm uppercase tracking-wider hover:text-brand-accent" href="contact.html">Contact</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center space-x-4">
+          <button id="searchBtn" aria-label="Search" class="p-2 rounded-full hover:bg-gray-100">
+            <svg class="w-6 h-6" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/></svg>
+          </button>
+
+          <a href="#cart" aria-label="Cart" class="relative p-2 rounded-full hover:bg-gray-100">
+            <svg class="w-6 h-6" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M6 6h15l-1.5 9h-12zM6 6L4 2H2"/></svg>
+            <span class="absolute -top-1 -right-1 bg-brand-accent text-white text-xs font-semibold rounded-full px-2">2</span>
+          </a>
+
+          <!-- mobile hamburger -->
+          <button id="mobileMenuBtn" class="md:hidden p-2" aria-label="Open mobile menu" aria-expanded="false">
+            <svg class="w-7 h-7" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile slide-out menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 transform translate-x-full transition-transform md:hidden" aria-hidden="true">
+      <div class="absolute inset-0 bg-black/50" id="mobileMenuBackdrop"></div>
+      <aside class="absolute right-0 w-80 h-full bg-white p-6 shadow-lg" role="dialog" aria-label="Mobile menu">
+        <div class="flex items-center justify-between">
+          <a href="#" class="flex items-center">
+            <h2 class="text-lg font-semibold">Menu</h2>
+          </a>
+          <button id="closeMobile" aria-label="Close menu" class="p-2">
+            <svg class="w-6 h-6" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <nav class="mt-6 space-y-4" aria-label="Mobile primary">
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="index.html">Home</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="services.html">Services</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="about.html">Story</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="portfolio.html">portfolio</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="blog.html">blog</a>
+          <a class="block py-2 px-3 rounded hover:bg-gray-50" href="contact.html">contact</a>
+        </nav>
+
+        <div class="mt-6 border-t pt-4">
+          <div class="flex items-center space-x-3">
+            <a class="p-2 rounded hover:bg-gray-100" href="#" aria-label="facebook">
+              <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H8.9V12H10V9.6c0-1.1.7-1.9 1.8-1.9h1.4V10h-1c-.6 0-.8.3-.8.8V12h1.6l-.3 2.9H12v7A10 10 0 0 0 22 12z"/></svg>
+            </a>
+            <a class="p-2 rounded hover:bg-gray-100" href="#" aria-label="instagram">
+              <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.3A4.7 4.7 0 1 0 16.7 13 4.7 4.7 0 0 0 12 8.3zm6.8-3a1.2 1.2 0 1 1-1.2 1.2 1.2 1.2 0 0 1 1.2-1.2z"/></svg>
+            </a>
+          </div>
+          <div class="mt-4 text-xs text-gray-500">Phone: +91 96766 59153</div>
+          <div class="text-xs text-gray-500">Email: info@redescreation.in</div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative h-[70vh] flex items-center justify-center bg-cover bg-center"
+           style="background-image:url('https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?auto=format&fit=crop&w=1400&q=80');">
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    <div class="relative text-center text-white z-10 px-6">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4 fade-in">Get in Touch With Us</h1>
+      <p class="text-lg md:text-xl mb-6 fade-in">We’re here to help plan your dream wedding — let’s start a conversation.</p>
+      <a href="#contactForm" class="bg-pink-600 px-6 py-3 rounded-lg shadow hover:bg-pink-700 transition">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT FORM ================= -->
+  <section id="contactForm" class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Send Us a Message</h2>
+      <div class="grid md:grid-cols-2 gap-10">
+        <!-- Form -->
+        <form id="contactFormElement" class="space-y-6 fade-in bg-gray-50 shadow-lg rounded-lg p-8">
+          <div>
+            <label class="block mb-2 font-semibold">Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name"
+                   class="w-full border rounded-lg p-3 focus:outline-none focus:ring focus:ring-pink-400">
+          </div>
+          <div>
+            <label class="block mb-2 font-semibold">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email"
+                   class="w-full border rounded-lg p-3 focus:outline-none focus:ring focus:ring-pink-400">
+          </div>
+          <div>
+            <label class="block mb-2 font-semibold">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210"
+                   class="w-full border rounded-lg p-3 focus:outline-none focus:ring focus:ring-pink-400">
+          </div>
+          <div>
+            <label class="block mb-2 font-semibold">Message</label>
+            <textarea id="message" rows="5" placeholder="Write your message here..."
+                      class="w-full border rounded-lg p-3 focus:outline-none focus:ring focus:ring-pink-400"></textarea>
+          </div>
+          <button type="submit"
+                  class="bg-pink-600 w-full py-3 rounded-lg text-white font-semibold hover:bg-pink-700 transition">
+            Send Message
+          </button>
+          <p id="formMessage" class="mt-2 text-center"></p>
+        </form>
+
+        <!-- Contact Info -->
+        <div class="space-y-8 fade-in">
+          <div>
+            <h3 class="text-2xl font-bold mb-4">Contact Details</h3>
+            <p class="mb-2"><i class="fa-solid fa-location-dot"></i> Bengaluru, India</p>
+            <p class="mb-2"><i class="fa-solid fa-phone-volume"></i> +91 96766 59153</p>
+            <p><i class="fa-solid fa-envelope"></i> info@redescreation.in</p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-4">Business Hours</h3>
+            <p>Mon - Fri: 9:00 AM – 7:00 PM</p>
+            <p>Sat - Sun: 10:00 AM – 5:00 PM</p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-4">Follow Us</h3>
+            <div class="flex space-x-4">
+              <a href="#" class="hover:text-pink-600">Facebook</a>
+              <a href="#" class="hover:text-pink-600">Instagram</a>
+              <a href="#" class="hover:text-pink-600">Pinterest</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GOOGLE MAP ================= -->
+  <section class="h-[400px]">
+    <iframe class="w-full h-full border-0"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.338671043495!2d77.59456291482154!3d12.971598990858577!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670f3c9c3cf%3A0x15f2d5177e9fc1d9!2sBengaluru!5e0!3m2!1sen!2sin!4v1631103934094!5m2!1sen!2sin"
+      allowfullscreen="" loading="lazy"></iframe>
+  </section>
+
+  <!-- ================= FAQ SECTION ================= -->
+  <section class="py-16 max-w-6xl mx-auto px-6">
+    <h2 class="text-4xl font-bold text-center mb-10">Frequently Asked Questions</h2>
+    <div x-data="{ open: 1 }" class="space-y-4">
+      <div class="border rounded-lg">
+        <button @click="open === 1 ? open = null : open = 1"
+                class="w-full text-left p-4 font-semibold flex justify-between items-center">
+          Do you offer free consultations?
+          <span x-show="open !== 1">+</span><span x-show="open === 1">-</span>
+        </button>
+        <div x-show="open === 1" class="p-4 text-gray-600">Yes, our first consultation is absolutely free.</div>
+      </div>
+      <div class="border rounded-lg">
+        <button @click="open === 2 ? open = null : open = 2"
+                class="w-full text-left p-4 font-semibold flex justify-between items-center">
+          How can I confirm a booking?
+          <span x-show="open !== 2">+</span><span x-show="open === 2">-</span>
+        </button>
+        <div x-show="open === 2" class="p-4 text-gray-600">You can confirm by signing a contract and paying a booking fee.</div>
+      </div>
+      <div class="border rounded-lg">
+        <button @click="open === 3 ? open = null : open = 3"
+                class="w-full text-left p-4 font-semibold flex justify-between items-center">
+          Do you manage destination weddings?
+          <span x-show="open !== 3">+</span><span x-show="open === 3">-</span>
+        </button>
+        <div x-show="open === 3" class="p-4 text-gray-600">Yes, we specialize in both local and international destination weddings.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="relative py-16 bg-fixed bg-cover bg-center"
+           style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80');">
+    <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+    <div class="relative z-10 text-center text-white max-w-3xl mx-auto">
+      <h2 class="text-4xl font-bold mb-4">Let’s Make Your Dream Wedding Real</h2>
+      <p class="mb-6">Contact us today and start planning with Bengaluru’s trusted wedding experts.</p>
+      <a href="#contactForm" class="bg-pink-600 px-6 py-3 rounded-lg shadow hover:bg-pink-700 transition">Send a Message</a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+    <footer class="bg-brand-DEFAULT text-black py-10">
+      <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-4 gap-6">
+        <div>
+          <h4 class="font-semibold text-lg">Redes Creation</h4>
+          <p class="mt-2 text-sm">Bespoke wedding planning & design in Bengaluru.</p>
+          <div class="mt-4 text-sm">
+            <div>Phone: +91 96766 59153</div>
+            <div>Email: info@redescreation.in</div>
+            <div>www.redescreation.in</div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-lg">Quick links</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="services.html" class="hover:underline">Services</a></li>
+            <li><a href="portfolio.html" class="hover:underline">Portfolio</a></li>
+            <li><a href="blog.html" class="hover:underline">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-lg">Follow us</h4>
+          <div class="mt-3 flex gap-3">
+            <a href="#" class="p-2 rounded-full bg-white/10"><svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H8.9V12H10V9.6c0-1.1.7-1.9 1.8-1.9h1.4V10h-1c-.6 0-.8.3-.8.8V12h1.6l-.3 2.9H12v7A10 10 0 0 0 22 12z"/></svg></a>
+            <a href="#" class="p-2 rounded-full bg-white/10"><svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.3A4.7 4.7 0 1 0 16.7 13 4.7 4.7 0 0 0 12 8.3zm6.8-3a1.2 1.2 0 1 1-1.2 1.2 1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>
+            <a href="#" class="p-2 rounded-full bg-white/10"><svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.8 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-lg">Newsletter</h4>
+          <p class="mt-2 text-sm">Subscribe for planning tips & updates.</p>
+          <form id="newsletter" class="mt-3 flex gap-2">
+            <input type="email" name="nl" placeholder="Your email" class="w-full rounded p-2 text-black" required>
+            <button class="px-3 rounded bg-white text-brand-DEFAULT font-semibold">Subscribe</button>
+          </form>
+        </div> 
+      </div>
+
+      <div class="mt-8 border-t border-white/20 pt-6 text-center text-sm">
+        © <span id="curYear"></span> Redes Creation. All rights reserved. <a href="#privacy" class="underline">Privacy Policy</a> · <a href="#terms" class="underline">Terms</a>
+      </div>
+    </footer>
+
+  <!-- ================= JS ================= -->
+  <script>
+    // Mobile menu toggles
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileBackdrop = document.getElementById('mobileMenuBackdrop');
+    const closeMobile = document.getElementById('closeMobile');
+
+    function openMobile() {
+      mobileMenu.style.transform = 'translateX(0%)';
+      mobileMenu.setAttribute('aria-hidden','false');
+      mobileBtn.setAttribute('aria-expanded','true');
+    }
+    function closeMobileMenu() {
+      mobileMenu.style.transform = 'translateX(100%)';
+      mobileMenu.setAttribute('aria-hidden','true');
+      mobileBtn.setAttribute('aria-expanded','false');
+    }
+    mobileBtn.addEventListener('click', openMobile);
+    closeMobile.addEventListener('click', closeMobileMenu);
+    mobileBackdrop && mobileBackdrop.addEventListener('click', closeMobileMenu);
+
+
+
+    // Form validation
+    document.getElementById("contactFormElement").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const formMessage = document.getElementById("formMessage");
+
+      if (!name || !email || !phone || !message) {
+        formMessage.textContent = "⚠️ Please fill in all fields.";
+        formMessage.className = "text-red-500";
+        return;
+      }
+
+      formMessage.textContent = "✅ Message sent successfully!";
+      formMessage.className = "text-green-600";
+      this.reset();
+    });
+
+    // Fade-in animations
+    const faders = document.querySelectorAll(".fade-in, .scale-in");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("appear");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    faders.forEach(fader => observer.observe(fader));
+  </script>
+</body>
+</html>
